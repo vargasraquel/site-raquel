@@ -4,6 +4,8 @@ on:
   pull_request:
     types: [closed]
     branches: [master]
+  # "Run workflow" button in the Actions tab; always publishes master
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -15,7 +17,7 @@ concurrency:
 jobs:
   deploy:
     # closed without merging must not publish
-    if: github.event.pull_request.merged == true
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
