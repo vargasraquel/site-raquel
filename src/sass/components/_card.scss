@@ -14,3 +14,13 @@
   border-radius: 5px;
   padding: 5%;
 }
+.work-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  grid-gap: 2rem;
+  margin-bottom: 2rem;
+
+  h2 {
+    margin-top: 0;
+  }
+}

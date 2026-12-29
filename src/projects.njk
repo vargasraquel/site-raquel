@@ -1,25 +1,42 @@
 ---
-title: Projects
+title: Work
 layout: base.njk
 eleventyNavigation:
-  key: Projects
+  key: Work
   order: 400
-pagination:
-  data: projects
-  size: 50
-  alias: project
 ---
 
-<p>Below are a few repos I have in GitHub. Check some of them out if you're so inclined.</p>
+<h1>{{ title }}</h1>
 
-<div class="container">
-  {%- for item in project %}
-    {%- if item.description %}
-    <div class="card">
-      <h2><a href="{{item.html_url}}">{{item.name}}</a></h2>
-      <p>{{item.description}}</p>
-      {%- if item.homepage %}<p><a href="{{item.homepage}}">See live</a></p>{%- endif %}
-    </div>
-    {%- endif %}
-  {%- endfor %}
+<p>Selected client work at McKinsey &amp; Company. Client names are omitted.</p>
+
+<div class="work-list">
+  <div class="card">
+    <h2>Agentic financial advisor</h2>
+    <p>Higher-education group, Latin America. A RAG pipeline on Google Cloud and Pinecone with telemetry, evals and
+      observability. I led technical discovery and worked on site in Mexico and Peru.</p>
+  </div>
+  <div class="card">
+    <h2>Credit-risk assessment agents</h2>
+    <p>European bank. A production agentic application that automates risk assessments for credit applications. I
+      implemented the MCP integration with the bank's customer data and architected parallel agent execution.</p>
+  </div>
+  <div class="card">
+    <h2>Market-share chatbot</h2>
+    <p>Global food company. Designed and built end to end with LangChain and LangGraph, plus a back office for the
+      sales force.</p>
+  </div>
+  <div class="card">
+    <h2>AI slide generation</h2>
+    <p>A tool for 40,000+ users. I architected the agentic function-calling system with Next.js, Vercel AI SDK and
+      FastAPI.</p>
+  </div>
+  <div class="card">
+    <h2>Legacy modernization with AI</h2>
+    <p>Portuguese bank. Cut proof-of-concept delivery time by 75%, from two weeks to four days.</p>
+  </div>
+  <div class="card">
+    <h2>Field workforce app</h2>
+    <p>Global steel producer. Delivered a React Native quotation feature with voice transcription and an LLM.</p>
+  </div>
 </div>

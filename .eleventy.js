@@ -6,11 +6,6 @@ module.exports = (config) => {
   config.addPassthroughCopy({"src/assets": "assets"})
   config.addPlugin(require('@11ty/eleventy-navigation'));
   config.setTemplateFormats(["jpg", "png", "webp", "md", "njk"]);
-  config.setBrowserSyncConfig({
-    files: ["dist/**/*"],
-    open: true,
-  });
-  config.setDataDeepMerge(true);
   // future blog configuration re:pagination
   /* 
     config.setFrontMatterParsingOptions({
@@ -18,9 +13,10 @@ module.exports = (config) => {
     excerpt_separator: "<!-- excerpt -->"
   });
   */
-  config.setBrowserSyncConfig({
-		files: './dist/css/**/*.css'
-	});
+  // reload the browser when Sass rewrites the CSS
+  config.setServerOptions({
+    watch: ['dist/css/**/*.css'],
+  });
 
   return {
     dir: {

@@ -1,0 +1,74 @@
+// Keyboard focus is always visible, with or without motion
+a:focus-visible {
+  outline: 2px solid $underline-color-hover;
+  outline-offset: 4px;
+}
+
+.card {
+  border: 1px solid transparent;
+
+  &:hover,
+  &:focus-within {
+    border-color: rgba($underline-color, 0.6);
+    box-shadow: 0 8px 24px rgba($underline-color, 0.25);
+  }
+}
+
+// Everything that moves only runs for people who haven't asked for less motion
+@media (prefers-reduced-motion: no-preference) {
+  main {
+    animation: fade-up 0.6s ease-out both;
+  }
+
+  h1, h2 {
+    // ends on the first color so the loop has no seam
+    background-image: linear-gradient(90deg, #ffb137, #ff3737, #fc0f51, #ff37d4, #b137ff, #4a82ff, #ffb137);
+    background-size: 200% auto;
+    animation: gradient-shift 12s linear infinite;
+  }
+
+  .card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+
+    &:hover,
+    &:focus-within {
+      transform: translateY(-4px);
+    }
+
+    i {
+      transition: transform 0.25s ease;
+    }
+
+    &:hover i {
+      transform: scale(1.12);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto;
+  }
+
+  a {
+    transition: none;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes gradient-shift {
+  to {
+    background-position: 200% center;
+  }
+}
